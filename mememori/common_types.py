@@ -1553,22 +1553,6 @@ class EquipmentSlotType(_Enum):
     # [Description("ブーツ")]
     Shoes = 6
 
-class IHasStartEndTime(_Protocol):
-    pass
-
-# [Description("第2フレーム種類")]
-class SecondaryFrameType(_Enum):
-    # [Description("不明")]
-    None_ = 0
-    # [Description("属性アイコン")]
-    ElementIcon = 1
-    # [Description("効果時間表示")]
-    EffectTime = 2
-    # [Description("レベル")]
-    Level = 3
-    # [Description("キャラアイコン_中央")]
-    CenteredCharacterIcon = 4
-
 # [Description("セット装備の効果")]
 # [MessagePackObject(True)]
 _BaseParameterChangeInfo = BaseParameterChangeInfo
@@ -1586,6 +1570,22 @@ class EquipmentSetEffect():
     # [Nest(True, 1)]
     # [PropertyOrder(3)]
     BattleParameterChangeInfo: _BattleParameterChangeInfo = _field(default_factory=lambda: _BattleParameterChangeInfo())
+
+class IHasStartEndTime(_Protocol):
+    pass
+
+# [Description("第2フレーム種類")]
+class SecondaryFrameType(_Enum):
+    # [Description("不明")]
+    None_ = 0
+    # [Description("属性アイコン")]
+    ElementIcon = 1
+    # [Description("効果時間表示")]
+    EffectTime = 2
+    # [Description("レベル")]
+    Level = 3
+    # [Description("キャラアイコン_中央")]
+    CenteredCharacterIcon = 4
 
 class ErrorMessageType(_Enum):
     None_ = 0
@@ -5731,6 +5731,17 @@ class UnionMissionTotalPointRewardType(_Enum):
     # [Description("個人ポイント報酬")]
     Personal = 2
 
+# [Description("オープニング動画のイベントタイプ")]
+class MovieEventType(_Enum):
+    # [Description("なし")]
+    None_ = 0
+    # [Description("開始")]
+    Start = 1
+    # [Description("終了")]
+    End = 2
+    # [Description("スキップ")]
+    Skip = 3
+
 # [MessagePackObject(True)]
 @_dataclass(slots=True)
 class BattleTime():
@@ -8646,13 +8657,25 @@ class ShopProductMonthlyBoost():
     # [Description("デイリー報酬")]
     UserItemDailyList: list[_UserItem] = _field(default_factory=list["_UserItem"])
 
+# [Description("Webストア説明ダイアログ表示タイプ")]
+class WebStoreDescriptionDialogDisplayType(_Enum):
+    # [Description("なし")]
+    None_ = 0
+    # [Description("Webストアリンク付きダイアログ")]
+    Link = 1
+    # [Description("Webストアリンク無しダイアログ")]
+    NoLink = 2
+
 # [MessagePackObject(True)]
+_WebStoreDescriptionDialogDisplayType = WebStoreDescriptionDialogDisplayType
 @_dataclass(slots=True)
 class ShopProductWebStoreGuidancePanel():
     # [Description("コピーボタンを表示フラグ")]
     IsDisplayCopyButton: bool = False
     # [Description("お知らせグループId")]
     NoticeGroupId: int = 0
+    # [Description("Webストア説明ダイアログ表示タイプ")]
+    WebStoreDescriptionDialogDisplayType: _WebStoreDescriptionDialogDisplayType = _field(default_factory=lambda: _WebStoreDescriptionDialogDisplayType())
 
 # [MessagePackObject(True)]
 _ShopProductAchievementPack = ShopProductAchievementPack
@@ -8862,6 +8885,8 @@ class ShopBannerInfo():
     TransferSpotInfo: str = ""
     # [Description("遷移タイプ")]
     TransferSpotType: _TransferSpotType = _field(default_factory=lambda: _TransferSpotType())
+    # [Description("Webストア説明ダイアログ表示タイプ")]
+    WebStoreDescriptionDialogDisplayType: _WebStoreDescriptionDialogDisplayType = _field(default_factory=lambda: _WebStoreDescriptionDialogDisplayType())
 
 # [Description("ミッションパス報酬情報")]
 # [MessagePackObject(True)]

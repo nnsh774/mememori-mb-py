@@ -1120,35 +1120,6 @@ class EquipmentLegendSacredTreasureMB(MasterBookBase):
     # [PropertyOrder(8)]
     ShoesHpDrainPercent: float = 0.0
 
-# [Description("魔装テーブル")]
-# [MessagePackObject(True)]
-@_dataclass(slots=True)
-class EquipmentMatchlessSacredTreasureMB(MasterBookBase):
-    # [Description("魔装レベル")]
-    # [PropertyOrder(1)]
-    Lv: int = 0
-    # [Description("必要累積経験値")]
-    # [PropertyOrder(2)]
-    RequiredTotalExp: int = 0
-    # [Description("武器：攻撃力（加算式増加）")]
-    # [PropertyOrder(3)]
-    WeaponAttackPower: int = 0
-    # [Description("アクセサリ：物理防御（加算式増加）")]
-    # [PropertyOrder(4)]
-    SubPhysicalDamageRelax: int = 0
-    # [Description("アーム：魔法防御（加算式増加）")]
-    # [PropertyOrder(5)]
-    GauntletMagicDamageRelax: int = 0
-    # [Description("メット：クリティカル（加算式増加）")]
-    # [PropertyOrder(6)]
-    HelmetCritical: int = 0
-    # [Description("メイル：防御貫通（加算式増加）")]
-    # [PropertyOrder(7)]
-    ArmorDefensePenetration: int = 0
-    # [Description("ブーツ：HP（加算式増加）")]
-    # [PropertyOrder(8)]
-    ShoesHp: int = 0
-
 # [Description("武具")]
 # [MessagePackObject(True)]
 _BattleParameterChangeInfo = BattleParameterChangeInfo
@@ -1219,6 +1190,35 @@ class EquipmentMB(MasterBookBase):
     # [PropertyOrder(22)]
     IconId: int = 0
 
+# [Description("魔装テーブル")]
+# [MessagePackObject(True)]
+@_dataclass(slots=True)
+class EquipmentMatchlessSacredTreasureMB(MasterBookBase):
+    # [Description("魔装レベル")]
+    # [PropertyOrder(1)]
+    Lv: int = 0
+    # [Description("必要累積経験値")]
+    # [PropertyOrder(2)]
+    RequiredTotalExp: int = 0
+    # [Description("武器：攻撃力（加算式増加）")]
+    # [PropertyOrder(3)]
+    WeaponAttackPower: int = 0
+    # [Description("アクセサリ：物理防御（加算式増加）")]
+    # [PropertyOrder(4)]
+    SubPhysicalDamageRelax: int = 0
+    # [Description("アーム：魔法防御（加算式増加）")]
+    # [PropertyOrder(5)]
+    GauntletMagicDamageRelax: int = 0
+    # [Description("メット：クリティカル（加算式増加）")]
+    # [PropertyOrder(6)]
+    HelmetCritical: int = 0
+    # [Description("メイル：防御貫通（加算式増加）")]
+    # [PropertyOrder(7)]
+    ArmorDefensePenetration: int = 0
+    # [Description("ブーツ：HP（加算式増加）")]
+    # [PropertyOrder(8)]
+    ShoesHp: int = 0
+
 # [Description("武具強化アイテムテーブル")]
 # [MessagePackObject(True)]
 @_dataclass(slots=True)
@@ -1242,6 +1242,18 @@ class EquipmentReinforcementParameterMB(MasterBookBase):
     # [Description("強化倍率係数")]
     # [PropertyOrder(1)]
     ReinforcementCoefficient: float = 0.0
+
+# [Description("武具セット")]
+# [MessagePackObject(True)]
+@_dataclass(slots=True)
+class EquipmentSetMB(MasterBookBase):
+    # [Description("名称キー")]
+    # [PropertyOrder(1)]
+    NameKey: str = ""
+    # [Description("セット効果リスト")]
+    # [Nest(False, 0)]
+    # [PropertyOrder(2)]
+    EffectList: list[EquipmentSetEffect] = _field(default_factory=list["EquipmentSetEffect"])
 
 # [Description("アダマントボックス")]
 # [MessagePackObject(True)]
@@ -1316,18 +1328,6 @@ class EquipmentSetMaterialMB(MasterBookBase):
     # [Description("入手アダマントボックスId")]
     # [PropertyOrder(9)]
     EquipmentSetMaterialBoxId: int = 0
-
-# [Description("武具セット")]
-# [MessagePackObject(True)]
-@_dataclass(slots=True)
-class EquipmentSetMB(MasterBookBase):
-    # [Description("名称キー")]
-    # [PropertyOrder(1)]
-    NameKey: str = ""
-    # [Description("セット効果リスト")]
-    # [Nest(False, 0)]
-    # [PropertyOrder(2)]
-    EffectList: list[EquipmentSetEffect] = _field(default_factory=list["EquipmentSetEffect"])
 
 # [Description("武器シンクログループ")]
 # [MessagePackObject(True)]
@@ -2042,21 +2042,6 @@ class InquiryButtonMB(MasterBookBase):
     # [PropertyOrder(8)]
     DeviceTypes: list[int] = _field(default_factory=list["int"])
 
-# [Description("アイテム所持上限クエスト切替")]
-# [MessagePackObject(True)]
-@_dataclass(slots=True)
-class ItemMaxCountSwitchingQuestMB(MasterBookBase):
-    # [Description("アイテム種別")]
-    # [PropertyOrder(1)]
-    ItemType: _ItemType = _field(default_factory=lambda: _ItemType())
-    # [Description("アイテムID")]
-    # [PropertyOrder(2)]
-    ItemId: int = 0
-    # [Description("所持数上限切替クエストリスト")]
-    # [Nest(False, 0)]
-    # [PropertyOrder(3)]
-    MaxCountSwitchingQuestList: list[MaxCountSwitchingQuest] = _field(default_factory=list["MaxCountSwitchingQuest"])
-
 # [Description("アイテムの表示情報")]
 # [MessagePackObject(True)]
 @_dataclass(slots=True)
@@ -2103,6 +2088,21 @@ class ItemMB(MasterBookBase):
     # [Description("第2フレーム値")]
     # [PropertyOrder(14)]
     SecondaryFrameNum: int = 0
+
+# [Description("アイテム所持上限クエスト切替")]
+# [MessagePackObject(True)]
+@_dataclass(slots=True)
+class ItemMaxCountSwitchingQuestMB(MasterBookBase):
+    # [Description("アイテム種別")]
+    # [PropertyOrder(1)]
+    ItemType: _ItemType = _field(default_factory=lambda: _ItemType())
+    # [Description("アイテムID")]
+    # [PropertyOrder(2)]
+    ItemId: int = 0
+    # [Description("所持数上限切替クエストリスト")]
+    # [Nest(False, 0)]
+    # [PropertyOrder(3)]
+    MaxCountSwitchingQuestList: list[MaxCountSwitchingQuest] = _field(default_factory=list["MaxCountSwitchingQuest"])
 
 # [Description("レビュー誘導用データ")]
 # [MessagePackObject(True)]
@@ -3143,23 +3143,6 @@ class PvpRankingRewardMB(MasterBookBase):
     # [PropertyOrder(4)]
     RewardList: list[UserItem] = _field(default_factory=list["UserItem"])
 
-# [Description("放置バトルマップオブジェクト")]
-# [MessagePackObject(True)]
-@_dataclass(slots=True)
-class QuestMapBuildingMB(MasterBookBase):
-    # [Description("デフォルトタイプID")]
-    # [PropertyOrder(1)]
-    DefaultTypeId: int = 0
-    # [Description("選択タイプID 1")]
-    # [PropertyOrder(2)]
-    SelectTypeId1: int = 0
-    # [Description("選択タイプID 2")]
-    # [PropertyOrder(3)]
-    SelectTypeId2: int = 0
-    # [Description("選択タイプID 3")]
-    # [PropertyOrder(4)]
-    SelectTypeId3: int = 0
-
 # [Description("クエスト")]
 # [MessagePackObject(True)]
 _QuestDifficultyType = QuestDifficultyType
@@ -3193,6 +3176,23 @@ class QuestMB(MasterBookBase):
     # [Description("最低獲得プレイヤー経験値")]
     # [PropertyOrder(9)]
     MinPlayerExp: int = 0
+
+# [Description("放置バトルマップオブジェクト")]
+# [MessagePackObject(True)]
+@_dataclass(slots=True)
+class QuestMapBuildingMB(MasterBookBase):
+    # [Description("デフォルトタイプID")]
+    # [PropertyOrder(1)]
+    DefaultTypeId: int = 0
+    # [Description("選択タイプID 1")]
+    # [PropertyOrder(2)]
+    SelectTypeId1: int = 0
+    # [Description("選択タイプID 2")]
+    # [PropertyOrder(3)]
+    SelectTypeId2: int = 0
+    # [Description("選択タイプID 3")]
+    # [PropertyOrder(4)]
+    SelectTypeId3: int = 0
 
 # [Description("必要仮想通貨")]
 # [MessagePackObject(True)]
