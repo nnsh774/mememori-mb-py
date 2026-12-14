@@ -602,6 +602,9 @@ class CharacterMB(MasterBookBase):
     # [Description("新キャラの図鑑表示終了時間(JST)")]
     # [PropertyOrder(17)]
     EndTimeFixJST: str = ""
+    # [Description("コラボキャラフラグ")]
+    # [PropertyOrder(18)]
+    IsCollaborationCharacter: bool = False
 
 # [Description("キャラクターレアリティ係数")]
 # [MessagePackObject(True)]
@@ -712,6 +715,10 @@ class CharacterRankUpMaterialMB(MasterBookBase):
     # [Description("Material2")]
     # [PropertyOrder(5)]
     MaterialRankSecondFlags: _Flags[CharacterRarityFlags] = _field(default_factory=lambda: _Flags["CharacterRarityFlags"]([]))
+    # [Description("Material3")]
+    # [Nest(False, 0)]
+    # [PropertyOrder(6)]
+    MaterialRankItem: UserItem = _field(default_factory=lambda: UserItem())
     # [Description("ランクアップを完了すると適用されるランク")]
     # [PropertyOrder(6)]
     RankUpResultRarityFlags: _Flags[CharacterRarityFlags] = _field(default_factory=lambda: _Flags["CharacterRarityFlags"]([]))
@@ -1012,6 +1019,31 @@ class ElementBonusMB(MasterBookBase):
     # [Nest(False, 0)]
     # [PropertyOrder(3)]
     BattleParameterChangeInfos: list[BattleParameterChangeInfo] = _field(default_factory=list["BattleParameterChangeInfo"])
+
+# [Description("種火収集")]
+# [MessagePackObject(True)]
+@_dataclass(slots=True)
+class EmberCollectionMB(MasterBookBase):
+    # [Description("必要種火収集Pt")]
+    # [PropertyOrder(1)]
+    Value: int = 0
+    # [Description("無料報酬タイプ")]
+    # [PropertyOrder(2)]
+    RewardType: EmberCollectionRewardType = _field(default_factory=lambda: EmberCollectionRewardType())
+    # [Description("無料報酬アイテム")]
+    # [Nest(False, 0)]
+    # [PropertyOrder(3)]
+    RewardItemList: list[RarityItem] = _field(default_factory=list["RarityItem"])
+    # [Description("無料報酬パラメータ")]
+    # [Nest(False, 0)]
+    # [PropertyOrder(4)]
+    ParameterRewardInfo: EmberCollectionParameterRewardInfo = _field(default_factory=lambda: EmberCollectionParameterRewardInfo())
+    # [Description("有償パックのShopProductDefaultMBのID")]
+    # [PropertyOrder(5)]
+    ShopProductDefaultId: int = 0
+    # [Description("この要求値達成後に表示する要求値の上限")]
+    # [PropertyOrder(6)]
+    DisplayValue: int = 0
 
 # [Description("武具合成")]
 # [MessagePackObject(True)]
@@ -1368,6 +1400,24 @@ class FaqListMB(MasterBookBase):
     # [Nest(False, 0)]
     # [PropertyOrder(2)]
     TransferUrl: TranslatedText = _field(default_factory=lambda: TranslatedText())
+
+# [Description("機能リダイレクト設定MB")]
+# [MessagePackObject(True)]
+@_dataclass(slots=True)
+class FeatureRedirectSettingsMB(MasterBookBase):
+    # [Description("テキスト")]
+    # [PropertyOrder(1)]
+    TextKey: str = ""
+    # [Description("機能リダイレクト設定の表示タイプ")]
+    # [PropertyOrder(2)]
+    DisplayType: FeatureRedirectDisplayType = _field(default_factory=lambda: FeatureRedirectDisplayType())
+    # [Description("遷移タイプ")]
+    # [Nest(False, 0)]
+    # [PropertyOrder(3)]
+    TransferDetailInfo: _TransferDetailInfo = _field(default_factory=lambda: _TransferDetailInfo())
+    # [Description("表示優先度")]
+    # [PropertyOrder(4)]
+    SortOrder: int = 0
 
 # [Description("フレンドキャンペーン")]
 # [MessagePackObject(True)]
@@ -3744,25 +3794,29 @@ class TradeShopTabMB(MasterBookBase):
     # [Description("手動更新に必要なダイヤ数")]
     # [PropertyOrder(16)]
     ManualUpdateCurrencyCount: int = 0
+    # [Description("手動更新に必要なダイヤの代わりに消費することで更新可能なアイテム")]
+    # [Nest(False, 0)]
+    # [PropertyOrder(17)]
+    ManualUpdateItem: UserItem = _field(default_factory=lambda: UserItem())
     # [DateTimeString]
     # [Description("強制更新日時(JST)")]
-    # [PropertyOrder(17)]
+    # [PropertyOrder(18)]
     ForceResetTimeFixJST: str = ""
     # [Description("消費アイテムリスト(表示用)")]
     # [Nest(False, 0)]
-    # [PropertyOrder(18)]
+    # [PropertyOrder(19)]
     ConsumeItemInfos: list[ConsumeItemInfo] = _field(default_factory=list["ConsumeItemInfo"])
     # [Description("店舗景品数")]
-    # [PropertyOrder(18)]
+    # [PropertyOrder(20)]
     TradeShopItemCount: int = 0
     # [Description("コンテンツ実行タイプ")]
-    # [PropertyOrder(19)]
+    # [PropertyOrder(21)]
     OpenCommandType: _OpenCommandType = _field(default_factory=lambda: _OpenCommandType())
     # [Description("開始日時")]
-    # [PropertyOrder(20)]
+    # [PropertyOrder(22)]
     StartTime: str = ""
     # [Description("終了日時")]
-    # [PropertyOrder(21)]
+    # [PropertyOrder(23)]
     EndTime: str = ""
 
 # [Description("宝箱天井設定")]

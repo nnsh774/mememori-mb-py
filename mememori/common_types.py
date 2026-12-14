@@ -150,12 +150,18 @@ class ItemType(_Enum):
     IconEffect = 51
     # [Description("シンクロハンマー")]
     SynchroCellUnlockItem = 52
+    # [Description("星属性素材")]
+    StarMaterial = 53
     # [Description("リアル景品(C景品)")]
     RealPrizeC = 54
+    # [Description("機能チケット")]
+    FunctionTicket = 55
     # [Description("絵画集め通貨アイテム")]
     MiningQuestEventRewardItem = 56
     # [Description("団結ミッションチケット")]
     UnionMissionTicket = 57
+    # [Description("リサイクルPt")]
+    RecyclePoint = 58
     # [Description("Stripeクーポン")]
     StripeCoupon = 1001
     # [Description("Webクリスタル")]
@@ -349,6 +355,8 @@ class ElementType(_Enum):
     Light = 5
     # [Description("冥")]
     Dark = 6
+    # [Description("星")]
+    Star = 7
 
 # [Description("職業")]
 # [Flags]
@@ -524,6 +532,8 @@ class ChangeItemType(_Enum):
     Sell = 0
     # [Description("ゴールド交換")]
     GoldExchange = 1
+    # [Description("リサイクルPt交換回数増加チケット変換")]
+    RecyclePointTradeCountIncreaseTicket = 2
 
 # [Description("基礎パラメータの種類")]
 class BaseParameterType(_Enum):
@@ -801,8 +811,10 @@ class ElementClassificationType(_Enum):
     None_ = 0
     # [Description("基本属性")]
     DefaultElement = 1
-    # [Description("特殊属性")]
+    # [Description("天冥属性")]
     SpecialElement = 2
+    # [Description("星属性")]
+    StarElement = 3
 
 # [Description("ランクアップ·タイプ")]
 class RankUpType(_Enum):
@@ -812,6 +824,10 @@ class RankUpType(_Enum):
     ElementType = 1
     # [Description("同じキャラクターID")]
     SameName = 2
+    # [Description("基本4属性(藍/紅/翠/黄)のキャラクター")]
+    DefaultElement = 3
+    # [Description("アイテム")]
+    Item = 4
 
 # [MessagePackObject(True)]
 @_dataclass(slots=True)
@@ -1062,6 +1078,8 @@ class MissionAchievementType(_Enum):
     LocalRaidVictory1UnitLightType = 13010215
     # [Description("幻影の神殿で1人以上の冥属性のキャラで編成して戦闘に勝利（自身の編成のみ有効）")]
     LocalRaidVictory1UnitDarkType = 13010216
+    # [Description("幻影の神殿で1人以上の灯属性のキャラで編成して戦闘に勝利（自身の編成のみ有効）")]
+    LocalRaidVictory1UnitStarType = 13010217
     # [Description("幻影の神殿で2人以上の天属性か冥属性のキャラで編成して戦闘に勝利（自身の編成のみ有効）")]
     LocalRaidVictory2UnitLightAndDarkType = 13010220
     # [Description("幻影の神殿で2人以上の藍属性のキャラで編成して戦闘に勝利（自身の編成のみ有効）")]
@@ -1076,6 +1094,8 @@ class MissionAchievementType(_Enum):
     LocalRaidVictory2UnitLightType = 13010225
     # [Description("幻影の神殿で2人以上の冥属性のキャラで編成して戦闘に勝利（自身の編成のみ有効）")]
     LocalRaidVictory2UnitDarkType = 13010226
+    # [Description("幻影の神殿で2人以上の灯属性のキャラで編成して戦闘に勝利（自身の編成のみ有効）")]
+    LocalRaidVictory2UnitStarType = 13010227
     # [Description("幻影の神殿で3人以上の天属性か冥属性のキャラで編成して戦闘に勝利（自身の編成のみ有効）")]
     LocalRaidVictory3UnitLightAndDarkType = 13010230
     # [Description("幻影の神殿で3人以上の藍属性のキャラで編成して戦闘に勝利（自身の編成のみ有効）")]
@@ -1090,6 +1110,8 @@ class MissionAchievementType(_Enum):
     LocalRaidVictory3UnitLightType = 13010235
     # [Description("幻影の神殿で3人以上の冥属性のキャラで編成して戦闘に勝利（自身の編成のみ有効）")]
     LocalRaidVictory3UnitDarkType = 13010236
+    # [Description("幻影の神殿で3人以上の灯属性のキャラで編成して戦闘に勝利（自身の編成のみ有効）")]
+    LocalRaidVictory3UnitStarType = 13010237
     # [Description("幻影の神殿で4人以上の天属性か冥属性のキャラで編成して戦闘に勝利（自身の編成のみ有効）")]
     LocalRaidVictory4UnitLightAndDarkType = 13010240
     # [Description("幻影の神殿で4人以上の藍属性のキャラで編成して戦闘に勝利（自身の編成のみ有効）")]
@@ -1104,6 +1126,8 @@ class MissionAchievementType(_Enum):
     LocalRaidVictory4UnitLightType = 13010245
     # [Description("幻影の神殿で4人以上の冥属性のキャラで編成して戦闘に勝利（自身の編成のみ有効）")]
     LocalRaidVictory4UnitDarkType = 13010246
+    # [Description("幻影の神殿で4人以上の灯属性のキャラで編成して戦闘に勝利（自身の編成のみ有効）")]
+    LocalRaidVictory4UnitStarType = 13010247
     # [Description("幻影の神殿で5人以上の天属性か冥属性のキャラで編成して戦闘に勝利（自身の編成のみ有効）")]
     LocalRaidVictory5UnitLightAndDarkType = 13010250
     # [Description("幻影の神殿で5人以上の藍属性のキャラで編成して戦闘に勝利（自身の編成のみ有効）")]
@@ -1118,6 +1142,8 @@ class MissionAchievementType(_Enum):
     LocalRaidVictory5UnitLightType = 13010255
     # [Description("幻影の神殿で5人以上の冥属性のキャラで編成して戦闘に勝利（自身の編成のみ有効）")]
     LocalRaidVictory5UnitDarkType = 13010256
+    # [Description("幻影の神殿で5人以上の灯属性のキャラで編成して戦闘に勝利（自身の編成のみ有効）")]
+    LocalRaidVictory5UnitStarType = 13010257
     # [Description("祈りの泉クエスト受領回数")]
     BountyQuestAllStartQuestCount = 14010100
     # [Description("祈りの泉新キャラミッション")]
@@ -1214,6 +1240,8 @@ class MissionAchievementType(_Enum):
     MiningQuestMaxScore = 29010900
     # [Description("湖底の絵画集め 階級")]
     MiningQuestGrade = 29011000
+    # [Description("細片交換回数")]
+    RecyclePointTradeCount = 30010100
 
 # [Description("SNS情報")]
 # [MessagePackObject(True)]
@@ -1283,6 +1311,8 @@ class TransferSpotType(_Enum):
     StoreIcon = 150
     # [Description("キャラ")]
     Character = 160
+    # [Description("心片回帰ダイアログ")]
+    ShardReversion = 161
     # [Description("チャット")]
     Chat = 170
     # [Description("ギルド")]
@@ -1327,6 +1357,12 @@ class TransferSpotType(_Enum):
     WebStoreDescription = 350
     # [Description("湖底の絵画集め")]
     MiningQuest = 360
+    # [Description("リサイクルガチャ筐体")]
+    GachaRecycle = 370
+    # [Description("種火収集")]
+    EmberCollection = 380
+    # [Description("アイテムボックス消費タブ")]
+    ItemBoxConsumption = 390
     # [Description("フレンド")]
     Friend = 4
 
@@ -1504,6 +1540,37 @@ class ElementBonusPhaseType(_Enum):
     # [Description("段階5")]
     Fifth = 5
 
+class EmberCollectionRewardType(_Enum):
+    # [Description("アイテム")]
+    Item = 1
+    # [Description("パラメータ")]
+    Parameter = 2
+
+# [Description("キャラクターレアリティを持つ可能性があるアイテムが実装するインターフェース")]
+class IUserCharacterItem(_Protocol):
+    pass
+
+# [Description("レアリティアイテム")]
+# [MessagePackObject(True)]
+@_dataclass(slots=True)
+class RarityItem():
+    # [Nest(True, 1)]
+    Item: UserItem = _field(default_factory=lambda: UserItem())
+    RarityFlags: _Flags[CharacterRarityFlags] = _field(default_factory=lambda: _Flags["CharacterRarityFlags"]([]))
+
+# [Description("種火収集パラメータ報酬")]
+# [MessagePackObject(True)]
+@_dataclass(slots=True)
+class EmberCollectionParameterRewardInfo():
+    # [Description("ベースパラメータ効果")]
+    # [Nest(True, 1)]
+    # [PropertyOrder(1)]
+    BaseParameterChangeInfos: list[BaseParameterChangeInfo] = _field(default_factory=list["BaseParameterChangeInfo"])
+    # [Description("バトルパラメータ効果")]
+    # [Nest(True, 1)]
+    # [PropertyOrder(2)]
+    BattleParameterChangeInfos: list[BattleParameterChangeInfo] = _field(default_factory=list["BattleParameterChangeInfo"])
+
 # [Description("必要アイテム情報")]
 # [MessagePackObject(True)]
 @_dataclass(slots=True)
@@ -1592,6 +1659,15 @@ class ErrorMessageType(_Enum):
     Dialog = 1
     DialogWithError = 2
     Toast = 3
+
+# [Description("機能リダイレクト設定の表示タイプ")]
+class FeatureRedirectDisplayType(_Enum):
+    # [Description("なし")]
+    None_ = 0
+    # [Description("リサイクルガチャ > Pt交換ダイアログ > 心片獲得誘導ダイアログ")]
+    RecycleGachaCharacterFragment = 1
+    # [Description("種火収集 > 種火獲得誘導ダイアログ")]
+    EmberCollection = 2
 
 class ICharacterImage(_Protocol):
     pass
@@ -1702,6 +1778,8 @@ class MissionTransitionDestinationType(_Enum):
     RentalRaid = 2801
     # [Description("湖底の絵画集め")]
     MiningQuest = 2901
+    # [Description("細片交換")]
+    RecyclePoint = 3001
 
 # [Description("ガチャカテゴリータイプ")]
 class GachaCategoryType(_Enum):
@@ -1727,6 +1805,8 @@ class GachaGroupType(_Enum):
     Element = 1
     # [Description("聖天使の神託")]
     HolyAngel = 2
+    # [Description("リサイクル")]
+    Recycle = 3
 
 # [Description("ガチャ聖遺物タイプ")]
 class GachaRelicType(_Enum):
@@ -1763,6 +1843,8 @@ class GachaSelectListType(_Enum):
     SelectablePickUp = 4
     # [Description("スペシャルセレクト")]
     SpecialSelectablePickUp = 5
+    # [Description("スターライトガチャ")]
+    StarElementTypePickUp = 6
 
 # [Description("ガチャ表示用フラグ")]
 # [Flags]
@@ -1840,6 +1922,10 @@ class GachaTitleColorType(_Enum):
     BluePurple = 6
     # [Description("赤")]
     Red = 7
+    # [Description("青緑")]
+    BlueGreen = 8
+    # [Description("紺灰")]
+    Slate = 9
 
 # [Description("ガチャ追加キャラタイプ")]
 class GachaAddCharacterType(_Enum):
@@ -2067,10 +2153,6 @@ class TargetInfo():
     Value1: int = 0
     # [Description("値2")]
     Value2: int = 0
-
-# [Description("キャラクターレアリティを持つ可能性があるアイテムが実装するインターフェース")]
-class IUserCharacterItem(_Protocol):
-    pass
 
 # [Description("期間限定ログボの日別報酬アイテム")]
 # [MessagePackObject(True)]
@@ -2663,10 +2745,20 @@ class OpenCommandType(_Enum):
     WebCrystal = 610
     # [Description("湖底の絵画集め")]
     MiningQuest = 620
+    # [Description("高速バトルチケット使用")]
+    BattleAutoQuickTicket = 630
     # [Description("武具強化Lv指定")]
     EquipmentSpecifyReinforceLevel = 640
     # [Description("団結ミッション")]
     UnionMission = 650
+    # [Description("リサイクルガチャ")]
+    GachaRecycle = 660
+    # [Description("種火収集")]
+    EmberCollection = 670
+    # [Description("アイテム一括使用の心片回帰")]
+    BulkUseItemShardReversion = 680
+    # [Description("武具表示順切り替え")]
+    EquipmentSortOrderSwitch = 690
     # [Description("武具固定")]
     LockEquipment = 1000
     # [Description("武具固定(ギルドバトル用)")]
@@ -3067,10 +3159,16 @@ class ShopPayType(_Enum):
     ApplePay = 27
     # [Description("AmazonPay")]
     AmazonPay = 38
+    # [Description("MerPay")]
+    MerPay = 43
     # [Description("PayPay")]
     PayPay = 45
     # [Description("au PAY（ネット支払い）ウェブ方式")]
-    AuPayNet = 49
+    AuPayWebFlow = 49
+    # [Description("AEON Pay")]
+    AeonPay = 58
+    # [Description("アトカラ")]
+    Atokara = 60
     # [Description("GooglePay(Gmoにはないタイプ)")]
     GooglePay = 200
     # [Description("クレジットカード(Stripe)")]
@@ -3345,14 +3443,6 @@ class UnionMissionRankingType(_Enum):
     # [Description("ギルドランキング")]
     Guild = 2
 
-# [Description("レアリティアイテム")]
-# [MessagePackObject(True)]
-@_dataclass(slots=True)
-class RarityItem():
-    # [Nest(True, 1)]
-    Item: UserItem = _field(default_factory=lambda: UserItem())
-    RarityFlags: _Flags[CharacterRarityFlags] = _field(default_factory=lambda: _Flags["CharacterRarityFlags"]([]))
-
 # [MessagePackObject(True)]
 @_dataclass(slots=True)
 class VipGiftInfo():
@@ -3463,6 +3553,14 @@ class SnsType(_Enum):
     GooglePlay = 6
     Dmm = 7
     Steam = 8
+
+# [MessagePackObject(True)]
+@_dataclass(slots=True)
+class EmberCollectionSyncData():
+    IsTransitioned: bool = False
+    LastTransitionPoint: int = 0
+    ReceivedRewardIdList: list[int] = _field(default_factory=list["int"])
+    TotalPoint: int = 0
 
 class LockEquipmentDeckType(_Enum):
     None_ = 0
@@ -3651,6 +3749,8 @@ class UserBoxSizeDtoInfo():
     CharacterBoxSizeId: int = 0
     # [Description("プレイヤーID")]
     PlayerId: int = 0
+    # [Description("チケットで追加した累計枠数")]
+    TicketFrameCount: int = 0
 
 # [MessagePackObject(True)]
 @_dataclass(slots=True)
@@ -3805,6 +3905,7 @@ class UserLevelLinkDtoInfo():
     PartyLevel: int = 0
     PartyMaxLevel: int = 0
     PartySubLevel: int = 0
+    TicketFrameCount: int = 0
 
 # [MessagePackObject(True)]
 @_dataclass(slots=True)
@@ -3922,6 +4023,10 @@ class NotificationType(_Enum):
     ReceivableUnionMissionPoint = 32
     # [Description("受け取り可能な累計ポイント報酬が存在する場合")]
     ReceivableUnionMissionReward = 33
+    # [Description("種火収集が機能解放済み、かつ、種火収集ダイアログへ未遷移の場合")]
+    NotVisitEmberCollection = 34
+    # [Description("受け取り可能な種火収集の無料報酬が存在する場合")]
+    ReceivableEmberCollectionReward = 35
 
 # [MessagePackObject(True)]
 _NotificationType = NotificationType
@@ -4191,6 +4296,7 @@ class CharacterIconEffect():
 
 # [MessagePackObject(True)]
 _ChatSettingData = ChatSettingData
+_EmberCollectionSyncData = EmberCollectionSyncData
 _LegendLeagueClassType = LegendLeagueClassType
 _PrivacySettingsType = PrivacySettingsType
 _UserBattleBossDtoInfo = UserBattleBossDtoInfo
@@ -4221,6 +4327,7 @@ class UserSyncData():
     DataLinkageMap: dict[SnsType, bool] = _field(default_factory=dict["SnsType", "bool"])
     DeletedCharacterGuidList: list[str] = _field(default_factory=list["str"])
     DeletedEquipmentGuidList: list[str] = _field(default_factory=list["str"])
+    EmberCollectionSyncData: _EmberCollectionSyncData = _field(default_factory=lambda: _EmberCollectionSyncData())
     ExistPurchasableOneWeekLimitedPack: bool | None = None
     ExistUnconfirmedRetrieveItemHistory: bool | None = None
     ExistVipDailyGift: bool | None = None
@@ -6057,6 +6164,8 @@ class ErrorCode(_Enum):
     BattleAutoPrivilegeRemain = 102006
     # [Description("高速周回の最大値を超えました。")]
     BattleAutoOverQuickMaxCount = 102007
+    # [Description("高速バトルチケットで高速周回できません")]
+    BattleAutoInvalidBattleTicketQuick = 102008
     # [Description("ユーザーのボスバトルデータがありません")]
     BattleBossUserBattleBossDtoNotFound = 111000
     # [Description("ユーザーのステータスデータがありません")]
@@ -6375,6 +6484,8 @@ class ErrorCode(_Enum):
     CharacterRankUpPrioritySettingInvalid = 162047
     # [Description("最も優先度の高いキャラクターが含まれています。")]
     CharacterShardReversionHighestPrioritySelected = 162048
+    # [Description("一括進化の対象外のキャラクターが含まれています。")]
+    CharacterRankUpBulkExcludedCharacterIncluded = 162049
     # [Description("バトル結果が見つかりません。")]
     LocalRaidBattleResultNotFound = 172000
     # [Description("幻影の神殿がまだ解放されてありません。")]
@@ -6501,6 +6612,22 @@ class ErrorCode(_Enum):
     GachaNotSelectedPickupCharacter = 200214
     # [Description("不正なセレクトリスト種別です。")]
     GachaInvalidSelectListType = 200215
+    # [Description("リサイクルガチャではありません。")]
+    GachaNotRecycleGacha = 200216
+    # [Description("リサイクルガチャの解放条件を満たしていません。")]
+    GachaRecycleNotOpen = 200217
+    # [Description("交換キャラクターが指定されていません。")]
+    GachaEmptyRecycleTradeCharacter = 200218
+    # [Description("リサイクルPtの交換回数が不正です。")]
+    GachaInvalidRecycleTradeCount = 200219
+    # [Description("リサイクルPtの交換回数が上限を超えています。")]
+    GachaOverLimitRecycleTradeCount = 200220
+    # [Description("リサイクルPtと交換できないキャラクターです。")]
+    GachaInvalidRecycleTradeCharacter = 200221
+    # [Description("リサイクルPtの交換回数の購入数が不正です。")]
+    GachaInvalidRecycleBuyCount = 200222
+    # [Description("Pt交換の条件を満たしていないキャラです。")]
+    GachaNotEnoughRecycleTradeCondition = 200223
     # [Description("ユーザーのステータスデータが存在しません。")]
     GachaUserStatusDtoNotFound = 200500
     # [Description("ユーザーの放置バトルデータが存在しません。")]
@@ -6511,6 +6638,8 @@ class ErrorCode(_Enum):
     GachaUserGachaSelectListDtoNotFound = 200503
     # [Description("ユーザーのスペシャルセレクトガチャ開催期間データが存在しません。")]
     GachaUserGachaPeriodDtoNotFound = 200504
+    # [Description("ユーザーのリサイクルガチャのPt交換データが存在しません。")]
+    GachaUserGachaRecycleDtoNotFound = 200505
     # [Description("バトルログが見つかりません。")]
     BattleCommonBattleLogNotFound = 220000
     # [Description("バトル詳細ログが見つかりません。")]
@@ -7741,6 +7870,14 @@ class ErrorCode(_Enum):
     UnionMissionNotFoundBlockGuildData = 581027
     # [Description("団結ミッションの対象ワールドではありません。")]
     UnionMissionNotInMatchingWorld = 581028
+    # [Description("種火収集が解放されていません。")]
+    EmberCollectionNotOpen = 591001
+    # [Description("種火収集の報酬受取条件を満たしていません。")]
+    EmberCollectionRewardConditionNotMet = 591002
+    # [Description("種火収集の報酬は既に受取済みです。")]
+    EmberCollectionRewardAlreadyReceived = 591003
+    # [Description("種火収集の報酬設定が不正です。")]
+    EmberCollectionInvalidReward = 591004
     # [Description("存在しないTreasureChestです。")]
     ItemOpenTreasureChestIdNotFound = 602004
     # [Description("存在しないTreasureChestです。")]
@@ -7785,6 +7922,10 @@ class ErrorCode(_Enum):
     ItemOpenEquipmentSetMaterialBoxNotSupportedLevel = 602026
     # [Description("アダマントボックスが期限外です")]
     ItemOpenEquipmentSetMaterialBoxNotOpen = 602027
+    # [Description("一括使用の心片回帰が解放されていません。")]
+    ItemBulkUseItemShardReversionNotOpen = 602028
+    # [Description("心片回帰できない宝箱です。")]
+    ItemOpenTreasureChestShardReversionNotSupported = 602029
     # [Description("LocalRaidで解散に失敗した")]
     MagicOnionLocalRaidDisbandRoomFailed = 900102
     # [Description("LocalRaidで他の部屋に参加しているので参加に失敗した")]
@@ -8123,6 +8264,8 @@ class ErrorCode(_Enum):
     GmoInvalidTokenPrice = 6011009
     # [Description("Gmo 決済されてない注文です。")]
     GmoNotPaid = 6011010
+    # [Description("Gmo PayTypeが存在しません。")]
+    GmoNotFoundPayType = 6011011
 
 # [Description("エラーに対する挙動")]
 class ErrorHandlingType(_Enum):
@@ -8260,6 +8403,8 @@ class ShopProductType(_Enum):
     Currency = 1
     # [Description("VIP情報")]
     VipInfo = 2
+    # [Description("種火収集")]
+    EmberCollection = 3
     # [Description("魔女の贈り物")]
     GrowthPack = 4
     # [Description("盟約特権")]
@@ -8274,8 +8419,8 @@ class ShopProductType(_Enum):
     ChargeBonus = 10
     # [Description("ゲリラパック")]
     GuerrillaPack = 11
-    # [Description("ミッションパス")]
-    MissionPass = 12
+    # [Description("種火パック")]
+    EmberPack = 12
     # [Description("WEBストア")]
     WebStore = 13
     # [Description("WEBストア誘導パネル")]
@@ -8542,6 +8687,27 @@ class ShopProductDefault():
     UserItemList: list[ShopItem] = _field(default_factory=list["ShopItem"])
 
 # [MessagePackObject(True)]
+_ShopProductDefault = ShopProductDefault
+@_dataclass(slots=True)
+class EmberCollectionPackInfo():
+    ElapsedDayCount: int = 0
+    EmberCollectionId: int = 0
+    LocalEndTimestamp: int = 0
+    ShopProductDefault: _ShopProductDefault = _field(default_factory=lambda: _ShopProductDefault())
+
+# [MessagePackObject(True)]
+@_dataclass(slots=True)
+class ShopProductEmberCollection():
+    # [Description("販売期間中の種火収集パック一覧")]
+    PackInfoList: list[EmberCollectionPackInfo] = _field(default_factory=list["EmberCollectionPackInfo"])
+
+# [MessagePackObject(True)]
+@_dataclass(slots=True)
+class ShopProductEmberPack():
+    # [Description("種火パックの商品一覧")]
+    ShopProductDefaultList: list[ShopProductDefault] = _field(default_factory=list["ShopProductDefault"])
+
+# [MessagePackObject(True)]
 @_dataclass(slots=True)
 class ShopProductFirstChargeBonus():
     # [Description("詳細ダイアログキャラクターID")]
@@ -8682,7 +8848,8 @@ _ShopProductAchievementPack = ShopProductAchievementPack
 _ShopProductChargeBonus = ShopProductChargeBonus
 _ShopProductContractPrivilege = ShopProductContractPrivilege
 _ShopProductCurrency = ShopProductCurrency
-_ShopProductDefault = ShopProductDefault
+_ShopProductEmberCollection = ShopProductEmberCollection
+_ShopProductEmberPack = ShopProductEmberPack
 _ShopProductFirstChargeBonus = ShopProductFirstChargeBonus
 _ShopProductGrowthPack = ShopProductGrowthPack
 _ShopProductGuerrillaPack = ShopProductGuerrillaPack
@@ -8704,6 +8871,10 @@ class ShopProductInfo():
     ShopProductCurrency: _ShopProductCurrency = _field(default_factory=lambda: _ShopProductCurrency())
     # [Description("買い切り一般商品用データ")]
     ShopProductDefault: _ShopProductDefault = _field(default_factory=lambda: _ShopProductDefault())
+    # [Description("種火収集パック用データ")]
+    ShopProductEmberCollection: _ShopProductEmberCollection = _field(default_factory=lambda: _ShopProductEmberCollection())
+    # [Description("種火パック用データ")]
+    ShopProductEmberPack: _ShopProductEmberPack = _field(default_factory=lambda: _ShopProductEmberPack())
     # [Description("初課金ボーナス用データ")]
     ShopProductFirstChargeBonus: _ShopProductFirstChargeBonus = _field(default_factory=lambda: _ShopProductFirstChargeBonus())
     # [Description("魔女の贈り物用データ")]
@@ -9232,6 +9403,22 @@ class UserPresentDtoInfo():
     Message: str = ""
     ReceiveLimitDate: int = 0
     Title: str = ""
+
+# [MessagePackObject(True)]
+@_dataclass(slots=True)
+class ItemSideResult():
+    # [Description("追加で獲得するアイテム")]
+    AdditionalItem: UserItem = _field(default_factory=lambda: UserItem())
+    # [Description("変換されたアイテムリスト")]
+    ChangedItemList: list[UserItem] = _field(default_factory=list["UserItem"])
+
+# [MessagePackObject(True)]
+_ItemSideResult = ItemSideResult
+_PresentItem = PresentItem
+@_dataclass(slots=True)
+class PresentResultItem():
+    ItemSideResult: _ItemSideResult = _field(default_factory=lambda: _ItemSideResult())
+    PresentItem: _PresentItem = _field(default_factory=lambda: _PresentItem())
 
 # [MessagePackObject(True)]
 @_dataclass(slots=True)
@@ -10278,9 +10465,11 @@ class GachaResultItem():
     GachaLotteryItemListId: int = 0
     Guid: str = ""
     IsCeilingItem: bool = False
+    IsFirstGachaLotteryItem: bool = False
     IsSentPresentBox: bool = False
     ItemCount: int = 0
     ItemId: int = 0
+    ItemSideResult: _ItemSideResult = _field(default_factory=lambda: _ItemSideResult())
     ItemType: _ItemType = _field(default_factory=lambda: _ItemType())
 
 # [MessagePackObject(True)]
@@ -10303,6 +10492,12 @@ class GachaElementInfo():
     EndTimeOpenRed: int = 0
     EndTimeOpenYellow: int = 0
     ServerOpenElementType: ElementType = _field(default_factory=lambda: ElementType())
+
+# [MessagePackObject(True)]
+@_dataclass(slots=True)
+class RecyclePointInfo():
+    GachaCaseId: int = 0
+    RemainingTradeCount: int = 0
 
 # [MessagePackObject(True)]
 @_dataclass(slots=True)
@@ -11115,6 +11310,8 @@ class QuestQuickExecuteType(_Enum):
     Currency = 0
     # [Description("特典で実行")]
     Privilege = 1
+    # [Description("チケットで実行")]
+    Ticket = 2
 
 # [MessagePackObject(True)]
 _BattleRewardResult = BattleRewardResult
