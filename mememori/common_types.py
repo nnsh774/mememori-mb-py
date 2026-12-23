@@ -2832,6 +2832,8 @@ class OpenContentType(_Enum):
     PartyLevel = 2
     # [Description("UR以上専用武器レアリティ数")]
     ExclusiveEquipmentURRarityCount = 3
+    # [Description("最高到達キャラレベル(パーティレベルモード解放前)")]
+    MaxCharacterLevel = 5
 
 # [Description("パネル図鑑のタブタイプ")]
 class PanelTabType(_Enum):
@@ -4807,6 +4809,8 @@ class EffectType(_Enum):
     ReceiveDamageStandardDown = 1027
     # [Description("被持続ダメージ減少")]
     ReceiveTransientDamageDown = 1028
+    # [Description("属性ボーナス被ダメージ減少")]
+    ReceiveElementBonusDown = 1029
     # [Description("命中率増加")]
     HitRateUp = 1500
     # [Description("回避率増加")]
@@ -5037,6 +5041,10 @@ class EffectType(_Enum):
     ReceiveDamageStandardUp = 5026
     # [Description("被持続ダメージ増加")]
     ReceiveTransientDamageUp = 5028
+    # [Description("属性ボーナス与ダメージ減少")]
+    ElementBonusDown = 5029
+    # [Description("属性ボーナス被ダメージ増加")]
+    ReceiveElementBonusUp = 5030
     # [Description("命中率減少")]
     HitRateDown = 5500
     # [Description("回避率減少")]

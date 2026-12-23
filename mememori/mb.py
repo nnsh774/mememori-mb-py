@@ -695,6 +695,30 @@ class CharacterProfileMB(MasterBookBase):
     # [Description("英語キャラソン歌詞")]
     # [PropertyOrder(19)]
     LyricsUSKey: str = ""
+    # [Description("身長リスト")]
+    # [PropertyOrder(20)]
+    Heights: list[int] = _field(default_factory=list["int"])
+    # [Description("体重リスト")]
+    # [PropertyOrder(21)]
+    Weights: list[int] = _field(default_factory=list["int"])
+    # [Description("誕生日リスト")]
+    # [PropertyOrder(22)]
+    Birthdays: list[int] = _field(default_factory=list["int"])
+    # [Description("血液型リスト")]
+    # [PropertyOrder(23)]
+    BloodTypes: list[int] = _field(default_factory=list["int"])
+    # [Description("CV(JP)キーリスト")]
+    # [PropertyOrder(24)]
+    CharacterVoiceJPKeys: list[str] = _field(default_factory=list["str"])
+    # [Description("CV(US)キーリスト")]
+    # [PropertyOrder(25)]
+    CharacterVoiceUSKeys: list[str] = _field(default_factory=list["str"])
+    # [Description("複数キャラ表示フラグ")]
+    # [PropertyOrder(26)]
+    IsMultipleCharacterDisplay: bool = False
+    # [Description("切替タブ名キーリスト")]
+    # [PropertyOrder(27)]
+    SwitchButtonNameKeys: list[str] = _field(default_factory=list["str"])
 
 # [Description("キャラクターランクアップ")]
 # [MessagePackObject(True)]
